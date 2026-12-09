@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pdf-qr-share
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: SELF_HOSTED
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      - key: PUBLIC_BASE
+        value: ""
+      - key: SHARECODE
+        value: ""
